@@ -1,0 +1,105 @@
+# ============================================
+# تنظیمات پروژه پیش‌بینی حقوق
+# ============================================
+
+# تنظیمات داده
+data:
+  synthetic:
+    n_samples: 10000
+    random_state: 42
+    test_size: 0.2
+    validation_size: 0.1
+  
+  features:
+    numerical:
+      - age
+      - years_experience
+      - years_education
+      - certifications_count
+      - projects_completed
+    
+    categorical:
+      - job_title
+      - education_level
+      - country
+      - city
+      - company_size
+      - employment_type
+      - is_remote
+    
+    target: salary
+
+# تنظیمات مدل
+models:
+  linear_regression:
+    enabled: true
+    params:
+      fit_intercept: true
+      normalize: false
+    
+  random_forest:
+    enabled: true
+    params:
+      n_estimators: 100
+      max_depth: 15
+      min_samples_split: 5
+      min_samples_leaf: 2
+      random_state: 42
+    
+  xgboost:
+    enabled: true
+    params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+
+# تنظیمات feature engineering
+feature_engineering:
+  interactions:
+    - [years_experience, education_level]
+    - [job_title, years_experience]
+  
+  polynomials:
+    years_experience: 2
+    age: 2
+  
+  binnings:
+    age:
+      bins: [20, 30, 40, 50, 60, 70]
+      labels: ['20-30', '30-40', '40-50', '50-60', '60-70']
+    
+    years_experience:
+      bins: [0, 2, 5, 10, 15, 20, 30, 40]
+      labels: ['0-2', '2-5', '5-10', '10-15', '15-20', '20-30', '30-40']
+
+# تنظیمات ارزیابی
+evaluation:
+  metrics:
+    - rmse
+    - mae
+    - r2
+    - mape
+  
+  cross_validation:
+    folds: 5
+    shuffle: true
+
+# تنظیمات توضیح‌پذیری
+explainability:
+  shap:
+    n_samples: 1000
+    feature_dependence: independent
+  
+  feature_importance:
+    top_n: 15
+    plot_type: bar
+
+# تنظیمات مصورسازی
+visualization:
+  figure_size: [12, 8]
+  dpi: 100
+  color_palette: viridis
+  interactive: true
